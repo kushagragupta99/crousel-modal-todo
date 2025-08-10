@@ -1,0 +1,11 @@
+.crousel{
+   display:flex;
+   justify-content: center;
+   align-items: center;
+   position: relative;
+   top:40px;
+}
+img{
+  height:200px;
+    width: 300px
+}

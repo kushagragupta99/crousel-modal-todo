@@ -1,24 +1,40 @@
-import logo from './logo.svg';
+import { useState } from 'react';
 import './App.css';
 
+// Custom throttle function without subtraction
+
+
 function App() {
+  const [clickCount, setClickCount] = useState(0);
+  function throttle(func, delay) {
+  let isLocked = true; // Tracks if the function is currently locked
+
+  return function (...args) {
+    if (!isLocked) 
+      return;
+
+    func(...args);
+    isLocked=false
+
+      // Unlock after the delay
+      setTimeout(() => {
+        isLocked =true;
+      }, delay);
+    
+    // If locked, ignore the call
+  };
+}
+
+  // Throttled function: updates clickCount at most once every 1000ms
+  const throttledClick =()=>{
+    console.log("button")
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <button onClick={()=>throttle(throttledClick,500)}>Click me fast!</button>
+      <div>Click count: {clickCount}</div>
+    </>
   );
 }
 

@@ -1,0 +1,7 @@
+export function Paymentgateway(){
+    return(
+        <>
+        
+        </>
+    )
+}
